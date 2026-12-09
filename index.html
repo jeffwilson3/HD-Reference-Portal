@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Application Support Program — Help Desk Reference Portal</title>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --surface-alt: #f9f9fb;
+      --text: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --border: rgba(0, 0, 0, 0.08);
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --accent-soft: rgba(0, 113, 227, 0.1);
+      --green: #28cd41;
+      --green-soft: rgba(40, 205, 65, 0.12);
+      --amber: #ff9f0a;
+      --amber-soft: rgba(255, 159, 10, 0.14);
+      --purple: #af52de;
+      --purple-soft: rgba(175, 82, 222, 0.12);
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+      --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.12);
+      --radius: 14px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141416;
+        --surface: #1c1c1e;
+        --surface-alt: #242426;
+        --text: #f5f5f7;
+        --text-secondary: #98989d;
+        --border: rgba(255, 255, 255, 0.1);
+        --accent: #0a84ff;
+        --accent-hover: #409cff;
+        --accent-soft: rgba(10, 132, 255, 0.16);
+        --shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+        --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 38px;
+    }
+
+    .title-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .title-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 11px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .title-group h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .title-group p {
+      color: var(--text-secondary);
+      font-size: 15px;
+      margin-top: 4px;
+    }
+
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .dashboard-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .dashboard-link:hover { text-decoration: underline; }
+
+    button {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: var(--surface-alt); }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+      align-items: flex-start;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-secondary);
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      background: var(--surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill:hover { color: var(--text); }
+    .pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* App Tiles */
+    .app-tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .app-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      transition: all 0.15s ease;
+      box-shadow: var(--shadow);
+    }
+
+    .app-tile:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+    }
+
+    .app-tile.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .app-tile-info {
+      min-width: 0;
+    }
+
+    .app-tile-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .app-tile-count {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* App Sections */
+    .app-section {
+      margin-bottom: 32px;
+    }
+
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .app-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .app-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .app-title h2 {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .app-links {
+      display: flex;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .app-links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .app-links a:hover { text-decoration: underline; }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .badge-sop { background: var(--accent-soft); color: var(--accent); }
+    .badge-note { background: var(--amber-soft); color: var(--amber); }
+    .badge-runbook { background: var(--green-soft); color: var(--green); }
+    .badge-architecture { background: var(--purple-soft); color: var(--purple); }
+
+    .card-updated {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .card h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .card-img {
+      width: 100%;
+      max-height: 160px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .reader-img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .card p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      gap: 8px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 12.5px;
+      border-radius: 8px;
+    }
+
+    .ext-link {
+      font-size: 12.5px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .ext-link:hover { text-decoration: underline; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 640px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h2 { font-size: 20px; font-weight: 700; }
+
+    .close-btn {
+      background: var(--surface-alt);
+      color: var(--text-secondary);
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border-radius: 50%;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-body {
+      font-size: 14.5px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 5px;
+      color: var(--text-secondary);
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .form-group textarea { min-height: 120px; resize: vertical; }
+
+    /* Rich Text Editor */
+    .rte-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 6px 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      border-radius: 8px 8px 0 0;
+    }
+
+    .rte-btn {
+      padding: 4px 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid transparent;
+    }
+
+    .rte-btn:hover {
+      background: var(--surface-alt);
+      border-color: var(--border);
+    }
+
+    .rte-editor {
+      min-height: 140px;
+      max-height: 280px;
+      overflow-y: auto;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 0 0 8px 8px;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.55;
+      outline: none;
+    }
+
+    .rte-editor:focus {
+      border-color: var(--accent);
+    }
+
+    .rte-editor ul, .rte-editor ol,
+    .modal-body ul, .modal-body ol {
+      padding-left: 22px;
+      margin: 6px 0;
+    }
+
+    .modal-body a {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-secondary);
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-brand">
+        <img class="title-logo" src=".enchante-attachments/apple-tv-logo-5e6403b3.png" alt="Apple TV" />
+        <div class="title-group">
+          <h1>Application Support Program</h1>
+          <p>Help Desk Reference Portal</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <a class="dashboard-link" href="https://airtable.com/appdEd4tfKKGZOFRo/pagJWdIs89NqP8GJT" target="_blank" rel="noopener">HD Application Support Dashboard ↗</a>
+      </div>
+    </header>
+
+    <div class="app-tiles" id="appTiles"></div>
+
+    <div class="controls">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search SOPs, apps, or notes..." oninput="render()" />
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+        <div class="filter-pills" id="filterPills">
+          <button class="pill active" data-filter="all" onclick="setFilter('all', this)">All</button>
+          <button class="pill" data-filter="SOP" onclick="setFilter('SOP', this)">SOPs</button>
+          <button class="pill" data-filter="Note" onclick="setFilter('Note', this)">Notes</button>
+        </div>
+        <button class="btn-primary" onclick="openAddModal()">+ Add SOP / Note</button>
+      </div>
+    </div>
+
+    <div id="content"></div>
+  </div>
+
+  <!-- Reader Modal -->
+  <div class="modal-backdrop" id="readerModal" onclick="closeModal('readerModal', event)">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <span class="badge" id="readerBadge"></span>
+          <h2 id="readerTitle" style="margin-top: 8px;"></h2>
+          <div class="card-updated" id="readerMeta" style="margin-top: 4px;"></div>
+        </div>
+        <button class="close-btn" onclick="closeModal('readerModal')">&times;</button>
+      </div>
+      <div class="modal-body" id="readerBody"></div>
+      <img id="readerImage" class="reader-img" style="display: none; margin-top: 14px;" alt="Supportive visual" />
+      <div style="margin-top: 20px; display: flex; justify-content: flex-end; gap: 10px;" id="readerFooter"></div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Item Modal -->
+  <div class="modal-backdrop" id="addModal" onclick="closeModal('addModal', event)">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="itemModalTitle">Add SOP or Note</h2>
+        <button class="close-btn" onclick="closeModal('addModal')">&times;</button>
+      </div>
+      <form onsubmit="saveItem(event)">
+        <input type="hidden" id="editItemId" value="" />
+        <div class="form-group">
+          <label>Application Name</label>
+          <input type="text" id="newApp" placeholder="e.g., Scenechronize" required />
+        </div>
+        <div class="form-group">
+          <label>Type</label>
+          <select id="newType">
+            <option value="SOP">SOP</option>
+            <option value="Note">Note</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Title</label>
+          <input type="text" id="newTitle" placeholder="e.g., Production Deployment Checklist" required />
+        </div>
+        <div class="form-group">
+          <label>Content / Summary</label>
+          <div class="rte-toolbar">
+            <button type="button" class="rte-btn" onclick="execRte('bold')" title="Bold"><b>B</b></button>
+            <button type="button" class="rte-btn" onclick="execRte('italic')" title="Italic"><i>I</i></button>
+            <button type="button" class="rte-btn" onclick="execRte('underline')" title="Underline"><u>U</u></button>
+            <button type="button" class="rte-btn" onclick="execRte('insertUnorderedList')" title="Bullet List">• List</button>
+            <button type="button" class="rte-btn" onclick="execRte('insertOrderedList')" title="Numbered List">1. List</button>
+            <button type="button" class="rte-btn" onclick="insertRteLink()" title="Insert Link">🔗 Link</button>
+            <button type="button" class="rte-btn" onclick="execRte('removeFormat')" title="Clear Formatting">Tx</button>
+          </div>
+          <div id="newBodyEditor" class="rte-editor" contenteditable="true"></div>
+        </div>
+        <div class="form-group">
+          <label>Last Updated</label>
+          <input type="text" id="newUpdated" placeholder="e.g., Dec 2026" />
+        </div>
+        <div class="form-group">
+          <label>Supportive Image (Optional — Upload or Paste URL)</label>
+          <input type="file" id="newImageFile" accept="image/*" onchange="handleImageUpload(event)" style="margin-bottom: 6px;" />
+          <div style="display: flex; gap: 8px;">
+            <input type="text" id="newImage" placeholder="Or paste image URL / path..." />
+            <button type="button" class="btn-secondary btn-sm" onclick="clearImageField()">Clear</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>External Link (Optional — Confluence, GitHub, Quip, etc.)</label>
+          <input type="url" id="newUrl" placeholder="https://..." />
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 16px;">
+          <button type="button" class="btn-secondary" id="deleteItemBtn" style="color: #ff453a; display: none;" onclick="deleteCurrentItem()">Delete</button>
+          <div style="display: flex; gap: 10px; margin-left: auto;">
+            <button type="button" class="btn-secondary" onclick="closeModal('addModal')">Cancel</button>
+            <button type="submit" class="btn-primary">Save Item</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_DATA = [
+      {
+        id: "1",
+        app: "Scenechronize",
+        type: "SOP",
+        title: "Scenechronize Onboarding & Access SOP",
+        body: "1. Request access via the team portal.\n2. Verify role permissions (Producer, Coordinator, or Viewer).\n3. Review project workspace setup and notification settings.",
+        url: "",
+        updated: "Dec 2026"
+      },
+      {
+        id: "2",
+        app: "Scenechronize",
+        type: "Note",
+        title: "General Notes & Key Contacts",
+        body: "Add your Scenechronize notes, escalation contacts, and quick-reference links here.",
+        url: "",
+        updated: "Dec 2026"
+      }
+    ];
+
+    const STORAGE_KEY = "portfolio_sop_items_v3";
+    const savedRaw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("portfolio_sop_items_v2") || localStorage.getItem("portfolio_sop_items");
+    let items = savedRaw ? JSON.parse(savedRaw) : DEFAULT_DATA;
+    if (savedRaw && !localStorage.getItem(STORAGE_KEY)) {
+      localStorage.setItem(STORAGE_KEY, savedRaw);
+    }
+    let currentFilter = "all";
+    let currentApp = "all";
+
+    function saveToStorage() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    }
+
+    function selectApp(appName) {
+      currentApp = (currentApp === appName && appName !== "all") ? "all" : appName;
+      render();
+    }
+
+    function renderAppTiles() {
+      const counts = {};
+      items.forEach(item => {
+        counts[item.app] = (counts[item.app] || 0) + 1;
+      });
+
+      const tilesContainer = document.getElementById("appTiles");
+      const allTile = `
+        <button class="app-tile ${currentApp === "all" ? "active" : ""}" onclick="selectApp('all')">
+          <div class="app-icon">All</div>
+          <div class="app-tile-info">
+            <div class="app-tile-name">All Applications</div>
+            <div class="app-tile-count">${items.length} total items</div>
+          </div>
+        </button>
+      `;
+
+      const appTilesHtml = Object.entries(counts).map(([appName, count]) => {
+        const initials = appName.split(" ").map(w => w[0]).slice(0, 2).join("").toUpperCase();
+        const isActive = currentApp === appName ? "active" : "";
+        return `
+          <button class="app-tile ${isActive}" onclick="selectApp('${appName.replace(/'/g, "\\'")}')">
+            <div class="app-icon">${initials}</div>
+            <div class="app-tile-info">
+              <div class="app-tile-name">${escapeHtml(appName)}</div>
+              <div class="app-tile-count">${count} ${count === 1 ? "item" : "items"}</div>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      tilesContainer.innerHTML = allTile + appTilesHtml;
+    }
+
+    function setFilter(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      render();
+    }
+
+    function badgeClass(type) {
+      return type === "SOP" ? "badge-sop" : "badge-note";
+    }
+
+    function render() {
+      renderAppTiles();
+      const query = document.getElementById("searchInput").value.toLowerCase();
+      const filtered = items.filter(item => {
+        const matchesApp = currentApp === "all" || item.app === currentApp;
+        const matchesFilter = currentFilter === "all" || item.type === currentFilter;
+        const matchesQuery =
+          item.title.toLowerCase().includes(query) ||
+          item.app.toLowerCase().includes(query) ||
+          item.body.toLowerCase().includes(query);
+        return matchesApp && matchesFilter && matchesQuery;
+      });
+
+      const container = document.getElementById("content");
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state">No SOPs or notes match your filter.</div>`;
+        return;
+      }
+
+      // Group by app
+      const grouped = {};
+      filtered.forEach(item => {
+        if (!grouped[item.app]) grouped[item.app] = [];
+        grouped[item.app].push(item);
+      });
+
+      container.innerHTML = Object.entries(grouped).map(([appName, appItems]) => {
+        const initials = appName.split(" ").map(w => w[0]).slice(0, 2).join("").toUpperCase();
+
+        const cardsHtml = appItems.map(item => `
+          <div class="card">
+            <div>
+              <div class="card-top">
+                <span class="badge ${badgeClass(item.type)}">${item.type}</span>
+                <span class="card-updated">${item.updated ? "Last updated: " + escapeHtml(item.updated) : ""}</span>
+              </div>
+              <h3>${escapeHtml(item.title)}</h3>
+              ${item.image ? `<img class="card-img" src="${item.image}" alt="${escapeHtml(item.title)}" />` : ""}
+              <p>${escapeHtml(stripHtml(item.body))}</p>
+            </div>
+            <div class="card-footer">
+              <div class="card-actions">
+                <button class="btn-secondary btn-sm" onclick="openReader('${item.id}')">Read</button>
+                <button class="btn-secondary btn-sm" onclick="openEditModal('${item.id}')">Edit</button>
+              </div>
+              ${item.url ? `<a class="ext-link" href="${item.url}" target="_blank" rel="noopener">Open Link ↗</a>` : ""}
+            </div>
+          </div>
+        `).join("");
+
+        return `
+          <section class="app-section">
+            <div class="app-header">
+              <div class="app-title">
+                <div class="app-icon">${initials}</div>
+                <h2>${escapeHtml(appName)}</h2>
+              </div>
+            </div>
+            <div class="grid">${cardsHtml}</div>
+          </section>
+        `;
+      }).join("");
+    }
+
+    function openReader(id) {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+      const badge = document.getElementById("readerBadge");
+      badge.className = `badge ${badgeClass(item.type)}`;
+      badge.textContent = item.type;
+      document.getElementById("readerTitle").textContent = item.title;
+      document.getElementById("readerMeta").textContent = `${item.app} • Updated ${item.updated || "Recently"}`;
+      const readerBodyEl = document.getElementById("readerBody");
+      readerBodyEl.innerHTML = item.body.includes("<") ? item.body : escapeHtml(item.body).replace(/\n/g, "<br>");
+      readerBodyEl.querySelectorAll("a").forEach(a => {
+        a.setAttribute("target", "_blank");
+        a.setAttribute("rel", "noopener");
+      });
+      const readerImg = document.getElementById("readerImage");
+      if (item.image) {
+        readerImg.src = item.image;
+        readerImg.style.display = "block";
+      } else {
+        readerImg.style.display = "none";
+      }
+
+      const footer = document.getElementById("readerFooter");
+      footer.innerHTML = `
+        <button class="btn-secondary" onclick="closeModal('readerModal'); openEditModal('${item.id}')">Edit</button>
+        ${item.url ? `<a href="${item.url}" target="_blank" rel="noopener"><button class="btn-primary">Open External Link ↗</button></a>` : ""}
+      `;
+
+      document.getElementById("readerModal").classList.add("open");
+    }
+
+    function openAddModal() {
+      document.getElementById("itemModalTitle").textContent = "Add SOP or Note";
+      document.getElementById("editItemId").value = "";
+      document.getElementById("newApp").value = currentApp !== "all" ? currentApp : "";
+      document.getElementById("newType").value = "SOP";
+      document.getElementById("newTitle").value = "";
+      document.getElementById("newBodyEditor").innerHTML = "";
+      document.getElementById("newUpdated").value = "";
+      document.getElementById("newImage").value = "";
+      document.getElementById("newImageFile").value = "";
+      document.getElementById("newUrl").value = "";
+      document.getElementById("deleteItemBtn").style.display = "none";
+      document.getElementById("addModal").classList.add("open");
+    }
+
+    function openEditModal(id) {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+      document.getElementById("itemModalTitle").textContent = "Edit SOP or Note";
+      document.getElementById("editItemId").value = item.id;
+      document.getElementById("newApp").value = item.app;
+      document.getElementById("newType").value = item.type;
+      document.getElementById("newTitle").value = item.title;
+      document.getElementById("newBodyEditor").innerHTML = item.body.includes("<") ? item.body : escapeHtml(item.body).replace(/\n/g, "<br>");
+      document.getElementById("newUpdated").value = item.updated || "";
+      document.getElementById("newImage").value = item.image || "";
+      document.getElementById("newImageFile").value = "";
+      document.getElementById("newUrl").value = item.url || "";
+      document.getElementById("deleteItemBtn").style.display = "inline-block";
+      document.getElementById("addModal").classList.add("open");
+    }
+
+    function deleteCurrentItem() {
+      const id = document.getElementById("editItemId").value;
+      if (!id) return;
+      items = items.filter(i => i.id !== id);
+      saveToStorage();
+      closeModal("addModal");
+      render();
+    }
+
+    function closeModal(id, event) {
+      if (!event || event.target.id === id) {
+        document.getElementById(id).classList.remove("open");
+      }
+    }
+
+    function handleImageUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        document.getElementById("newImage").value = evt.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearImageField() {
+      document.getElementById("newImage").value = "";
+      document.getElementById("newImageFile").value = "";
+    }
+
+    function execRte(cmd) {
+      document.getElementById("newBodyEditor").focus();
+      document.execCommand(cmd, false, null);
+    }
+
+    function insertRteLink() {
+      const url = prompt("Enter URL (https://...):");
+      if (url) {
+        document.getElementById("newBodyEditor").focus();
+        document.execCommand("createLink", false, url);
+      }
+    }
+
+    function stripHtml(html) {
+      const tmp = document.createElement("div");
+      tmp.innerHTML = html;
+      return tmp.textContent || tmp.innerText || "";
+    }
+
+    function saveItem(e) {
+      e.preventDefault();
+      const editId = document.getElementById("editItemId").value;
+      const app = document.getElementById("newApp").value.trim();
+      const type = document.getElementById("newType").value;
+      const title = document.getElementById("newTitle").value.trim();
+      const body = document.getElementById("newBodyEditor").innerHTML.trim();
+      const updated = document.getElementById("newUpdated").value.trim();
+      const image = document.getElementById("newImage").value.trim();
+      const url = document.getElementById("newUrl").value.trim();
+
+      if (editId) {
+        const idx = items.findIndex(i => i.id === editId);
+        if (idx !== -1) {
+          items[idx] = { ...items[idx], app, type, title, body, updated, image, url };
+        }
+      } else {
+        items.unshift({
+          id: Date.now().toString(),
+          app,
+          type,
+          title,
+          body,
+          image,
+          url,
+          updated: updated || "Just now"
+        });
+      }
+
+      saveToStorage();
+      e.target.reset();
+      closeModal("addModal");
+      render();
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(items, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "portfolio-sops.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    render();
+  </script>
+</body>
+</html>
